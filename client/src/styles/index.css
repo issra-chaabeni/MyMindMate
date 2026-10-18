@@ -1,0 +1,388 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   MindMate AI design tokens
+   Every colour is defined once, as a CSS variable per theme, and mapped into
+   Tailwind so utilities such as `bg-surface` or `text-muted` re-theme instantly
+   when data-theme changes on <html>.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* ---- Light: warm cream, sage accents, muted lavender highlights ---- */
+  --bg: #f7f4ec;
+  --bg-gradient-a: #fbf8f1;
+  --bg-gradient-b: #eee9f7;
+  --surface: #fffdf8;
+  --surface-2: #f4f1e8;
+  --surface-3: #eee9f7;
+  --surface-raised: #fffdf8;
+
+  --border: rgba(82, 107, 88, 0.16);
+  --border-strong: rgba(82, 107, 88, 0.3);
+
+  --text: #343a35;
+  --text-muted: #59615a;
+  --text-subtle: #7b817a;
+  --text-on-primary: #fffdf8;
+
+  --primary: #526b58;
+  --primary-hover: #445a4a;
+  --primary-soft: #a8bfa5;
+  --primary-quiet: rgba(168, 191, 165, 0.28);
+
+  --accent: #8f7fc0;
+  --accent-soft: #eee9f7;
+  --accent-quiet: rgba(200, 189, 227, 0.42);
+  --highlight: #ebc6b3;
+  --highlight-quiet: rgba(235, 198, 179, 0.4);
+
+  --danger: #a8564f;
+  --danger-quiet: rgba(168, 86, 79, 0.12);
+  --warning: #9a6f35;
+  --warning-quiet: rgba(154, 111, 53, 0.14);
+  --success: #46705a;
+  --success-quiet: rgba(70, 112, 90, 0.14);
+
+  --ring: #526b58;
+  --shadow-soft: 0 1px 2px rgba(52, 58, 53, 0.05), 0 8px 24px -12px rgba(52, 58, 53, 0.18);
+  --shadow-lifted: 0 2px 4px rgba(52, 58, 53, 0.06), 0 18px 40px -20px rgba(52, 58, 53, 0.28);
+
+  --font-sans-stack: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, 'Noto Sans', sans-serif;
+  --font-display-stack: 'Manrope', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono-stack: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  --leading-body: 1.65;
+  --reading-width: 68ch;
+}
+
+/* ---- Dark: deep muted green-grey. Never pure black, never neon. ---- */
+[data-theme='dark'] {
+  --bg: #1c211d;
+  --bg-gradient-a: #232a25;
+  --bg-gradient-b: #2a2b33;
+  --surface: #262e28;
+  --surface-2: #2f3831;
+  --surface-3: #333038;
+  --surface-raised: #2b332c;
+
+  --border: rgba(214, 228, 216, 0.14);
+  --border-strong: rgba(214, 228, 216, 0.26);
+
+  --text: #e8eae4;
+  --text-muted: #b6bcb4;
+  --text-subtle: #949b92;
+  --text-on-primary: #1c211d;
+
+  --primary: #a8bfa5;
+  --primary-hover: #bcd0b8;
+  --primary-soft: #526b58;
+  --primary-quiet: rgba(168, 191, 165, 0.18);
+
+  --accent: #c8bde3;
+  --accent-soft: #363142;
+  --accent-quiet: rgba(200, 189, 227, 0.18);
+  --highlight: #ebc6b3;
+  --highlight-quiet: rgba(235, 198, 179, 0.16);
+
+  --danger: #e0a29c;
+  --danger-quiet: rgba(224, 162, 156, 0.16);
+  --warning: #dcb583;
+  --warning-quiet: rgba(220, 181, 131, 0.16);
+  --success: #9dc4ac;
+  --success-quiet: rgba(157, 196, 172, 0.16);
+
+  --ring: #a8bfa5;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -14px rgba(0, 0, 0, 0.6);
+  --shadow-lifted: 0 2px 6px rgba(0, 0, 0, 0.34), 0 22px 48px -24px rgba(0, 0, 0, 0.7);
+}
+
+/* ---- Warm / low-glare: same system, less blue light ---- */
+[data-theme='warm'] {
+  --bg: #f4ecdd;
+  --bg-gradient-a: #faf3e6;
+  --bg-gradient-b: #efe3d3;
+  --surface: #fdf8ee;
+  --surface-2: #f0e7d6;
+  --surface-3: #ece4d6;
+  --surface-raised: #fffaf1;
+
+  --border: rgba(120, 96, 66, 0.2);
+  --border-strong: rgba(120, 96, 66, 0.34);
+
+  --text: #3b352c;
+  --text-muted: #665c4d;
+  --text-subtle: #857a68;
+  --text-on-primary: #fffdf8;
+
+  --primary: #5b6b52;
+  --primary-hover: #4c5a45;
+  --primary-soft: #a9b79f;
+  --primary-quiet: rgba(169, 183, 159, 0.3);
+
+  --accent: #8a7c9e;
+  --accent-soft: #e9e0e6;
+  --accent-quiet: rgba(206, 190, 178, 0.4);
+  --highlight: #d8b79b;
+  --highlight-quiet: rgba(216, 183, 155, 0.36);
+
+  --danger: #9d5647;
+  --warning: #8f6a33;
+  --success: #4d6b52;
+}
+
+/* ---- Higher contrast option, available in every theme ---- */
+[data-contrast='high'] {
+  --text-muted: var(--text);
+  --text-subtle: color-mix(in srgb, var(--text) 80%, transparent);
+  --border: var(--border-strong);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-a: var(--bg-gradient-a);
+  --color-bg-b: var(--bg-gradient-b);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-raised: var(--surface-raised);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
+  --color-on-primary: var(--text-on-primary);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-quiet: var(--primary-quiet);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-quiet: var(--accent-quiet);
+  --color-highlight: var(--highlight);
+  --color-highlight-quiet: var(--highlight-quiet);
+  --color-danger: var(--danger);
+  --color-danger-quiet: var(--danger-quiet);
+  --color-warning: var(--warning);
+  --color-warning-quiet: var(--warning-quiet);
+  --color-success: var(--success);
+  --color-success-quiet: var(--success-quiet);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-sans-stack);
+  --font-display: var(--font-display-stack);
+  --font-mono: var(--font-mono-stack);
+
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lifted: var(--shadow-lifted);
+}
+
+/* Dark styles are driven by data-theme, not by the OS media query, so that
+   "system" is resolved in JavaScript and a saved choice always wins. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ---------------------------------------------------------------------------
+   Typography scale: text size preference scales the whole interface
+--------------------------------------------------------------------------- */
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-text-size='sm'] { font-size: 14.5px; }
+html[data-text-size='lg'] { font-size: 17.5px; }
+html[data-text-size='xl'] { font-size: 19px; }
+
+html[data-line-spacing='relaxed'] { --leading-body: 1.8; }
+html[data-line-spacing='loose'] { --leading-body: 2; }
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    background-image: linear-gradient(180deg, var(--bg-gradient-a) 0%, var(--bg) 45%, var(--bg) 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--font-sans-stack);
+    line-height: var(--leading-body);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display-stack);
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  /* Visible focus for keyboard users on every interactive element. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--primary-quiet);
+    color: var(--text);
+  }
+
+  input, textarea, select, button {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* A quiet, consistent scrollbar. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
+  [dir='rtl'] .rtl-flip {
+    transform: scaleX(-1);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Accessibility: respect reduced motion, both from the OS and the user setting
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+html[data-reduced-motion='true'] *,
+html[data-reduced-motion='true'] *::before,
+html[data-reduced-motion='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-reduced-motion='true'] { scroll-behavior: auto; }
+
+/* ---------------------------------------------------------------------------
+   Small reusable primitives
+--------------------------------------------------------------------------- */
+@layer components {
+  .mm-container {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 82rem;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .mm-container { padding-inline: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .mm-container { padding-inline: 2rem; }
+  }
+
+  /* Comfortable reading measure for long-form text (AI answers, summaries). */
+  .mm-prose {
+    max-width: var(--reading-width);
+    line-height: var(--leading-body);
+  }
+  html:not([data-reading-width='wide']) .mm-prose {
+    max-width: var(--reading-width);
+  }
+
+  .mm-prose h2,
+  .mm-prose h3 { margin-top: 1.35em; margin-bottom: 0.5em; }
+  .mm-prose h2 { font-size: 1.15em; }
+  .mm-prose h3 { font-size: 1.05em; }
+  .mm-prose p { margin-block: 0.7em; }
+  .mm-prose ul { list-style: disc; padding-inline-start: 1.35em; margin-block: 0.7em; }
+  .mm-prose ol { list-style: decimal; padding-inline-start: 1.5em; margin-block: 0.7em; }
+  .mm-prose li { margin-block: 0.32em; }
+  .mm-prose strong { font-weight: 600; color: var(--text); }
+  .mm-prose a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+  .mm-prose blockquote {
+    border-inline-start: 3px solid var(--primary-soft);
+    padding-inline-start: 0.85em;
+    margin-block: 0.9em;
+    color: var(--text-muted);
+  }
+  .mm-prose code {
+    font-family: var(--font-mono-stack);
+    font-size: 0.9em;
+    background: var(--surface-2);
+    padding: 0.12em 0.36em;
+    border-radius: 0.35rem;
+  }
+  .mm-prose pre {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 0.85rem;
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+    margin-block: 1em;
+  }
+  .mm-prose pre code { background: none; padding: 0; }
+  .mm-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-block: 1em;
+    font-size: 0.95em;
+  }
+  .mm-prose th, .mm-prose td {
+    border: 1px solid var(--border);
+    padding: 0.45em 0.6em;
+    text-align: start;
+  }
+  .mm-prose th { background: var(--surface-2); font-weight: 600; }
+  .mm-prose hr { border: 0; border-top: 1px solid var(--border); margin-block: 1.4em; }
+
+  .mm-focus-card { transition: box-shadow 200ms ease, transform 200ms ease, border-color 200ms ease; }
+  .mm-focus-card:hover { box-shadow: var(--shadow-lifted); }
+
+  /* Gentle skeleton shimmer used by loading states. */
+  .mm-skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+  .mm-skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface) 65%, transparent), transparent);
+    animation: mm-shimmer 1.6s ease-in-out infinite;
+  }
+  @keyframes mm-shimmer {
+    100% { transform: translateX(100%); }
+  }
+}

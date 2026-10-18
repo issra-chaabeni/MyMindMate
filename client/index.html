@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MindMate AI is a calm study companion: a personalised AI study assistant, soundscapes, focus sessions, mood check-ins and eye-comfort settings. Your pace. Your space. Your progress."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F7F4EC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#232A25" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>MindMate AI — Your Calm Study Companion</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fonts are progressive enhancement: the system stack takes over offline. -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    />
+
+    <script>
+      // Apply the saved theme, text size and motion preferences before first paint,
+      // so the interface never flashes the wrong colours.
+      (function () {
+        try {
+          var prefs = JSON.parse(localStorage.getItem('mindmate.appearance') || '{}');
+          var root = document.documentElement;
+          var theme = prefs.theme || 'system';
+          var resolved =
+            theme === 'system'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+              : theme;
+          root.setAttribute('data-theme', resolved);
+          root.setAttribute('data-theme-preference', theme);
+          if (prefs.textSize) root.setAttribute('data-text-size', prefs.textSize);
+          if (prefs.lineSpacing) root.setAttribute('data-line-spacing', prefs.lineSpacing);
+          if (prefs.reducedMotion) root.setAttribute('data-reduced-motion', 'true');
+          if (prefs.highContrast) root.setAttribute('data-contrast', 'high');
+          if (prefs.language) root.setAttribute('lang', prefs.language);
+          if (prefs.language === 'ar') root.setAttribute('dir', 'rtl');
+        } catch (error) {
+          /* first visit: defaults apply */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
