@@ -33,9 +33,9 @@
     "concurrently": "^10.0.6",
     "embedded-postgres": "^18.4.0-beta.17",
     "pg": "^8.23.1",
-    "prisma": "^7.10.1"
+    "prisma": "6.19.3"
   },
   "dependencies": {
-    "@prisma/client": "^7.10.1"
+    "@prisma/client": "6.19.3"
   }
 }

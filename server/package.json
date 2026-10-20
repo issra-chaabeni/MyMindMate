@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",
-    "@prisma/client": "^6.19.3",
+    "@prisma/client": "6.19.3",
     "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
@@ -50,7 +50,7 @@
     "@types/pdf-parse": "^1.1.5",
     "@types/supertest": "^7.2.1",
     "dotenv-cli": "^11.0.0",
-    "prisma": "^7.10.1",
+    "prisma": "6.19.3",
     "supertest": "^7.3.1",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
